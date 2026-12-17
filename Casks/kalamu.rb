@@ -2,8 +2,7 @@ cask "kalamu" do
   version "1.16.0"
   sha256 "25c79744d198d7d3cf875f0e5c12066cc57c57e814885b32b1f677a9b9b94cee"
 
-  url "https://github.com/fmadore/Kalamu/releases/download/v#{version}/Kalamu_#{version}_aarch64.dmg",
-      verified: "github.com/fmadore/Kalamu/"
+  url "https://github.com/fmadore/Kalamu/releases/download/v#{version}/Kalamu_#{version}_aarch64.dmg"
   name "Kalamu"
   desc "Read scans, transcribe interviews and analyse texts with AI models or offline"
   homepage "https://kalamu.frederickmadore.com/"
@@ -17,7 +16,6 @@ cask "kalamu" do
   depends_on macos: :sonoma
 
   app "Kalamu.app"
-  binary "#{appdir}/Kalamu.app/Contents/MacOS/kalamu-cli"
 
   zap trash: [
     "~/Library/Application Support/io.github.fmadore.kalamu",

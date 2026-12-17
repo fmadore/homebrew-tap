@@ -13,8 +13,8 @@ brew install --cask fmadore/tap/kalamu
 ```
 
 The cask installs the signed and notarised disk image from Kalamu's
-[releases page](https://github.com/fmadore/Kalamu/releases) into `/Applications`, and puts
-`kalamu-cli` on your `PATH`. `brew upgrade --cask kalamu` follows new releases;
+[releases page](https://github.com/fmadore/Kalamu/releases) into `/Applications`.
+`brew upgrade --cask kalamu` follows new releases;
 `brew uninstall --cask --zap kalamu` removes the app and its data folder, logs and caches
 (provider keys stay in the Keychain until you remove them in Kalamu's Settings).
 
