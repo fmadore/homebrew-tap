@@ -14,7 +14,7 @@ cask "kalamu" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Kalamu.app"
   binary "#{appdir}/Kalamu.app/Contents/MacOS/kalamu-cli"
