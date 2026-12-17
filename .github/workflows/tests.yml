@@ -1,0 +1,42 @@
+name: Tests
+
+# brew style and brew audit on every cask, on a Mac, for each push and pull request: the
+# release workflow of each app pushes its version bumps here, and this checks them.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Style and audit
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      # Checks this repository out as the tap fmadore/tap.
+      - uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2 # 2026.12.16.1
+
+      - name: brew style
+        run: brew style fmadore/tap
+
+      - name: brew audit
+        run: |
+          for cask in Casks/*.rb; do
+            name=$(basename "$cask" .rb)
+            brew audit --cask --new --online --strict "fmadore/tap/$name"
+          done
+
+      # Downloads each disk image and checks its sha256 against the cask, then installs and
+      # removes it, as a researcher would.
+      - name: Install and uninstall
+        run: |
+          for cask in Casks/*.rb; do
+            name=$(basename "$cask" .rb)
+            brew install --cask "fmadore/tap/$name"
+            brew uninstall --cask --zap "fmadore/tap/$name"
+          done
