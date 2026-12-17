@@ -24,11 +24,13 @@ jobs:
       - name: brew style
         run: brew style fmadore/tap
 
+      # Every audit a new cask gets, except github_repository: the notability bar (stars, forks,
+      # watchers) for Homebrew's own collection, which is what this tap stands in for.
       - name: brew audit
         run: |
           for cask in Casks/*.rb; do
             name=$(basename "$cask" .rb)
-            brew audit --cask --new --online --strict "fmadore/tap/$name"
+            brew audit --cask --new --online --strict --except=github_repository "fmadore/tap/$name"
           done
 
       # Downloads each disk image and checks its sha256 against the cask, then installs and
