@@ -16,6 +16,7 @@ cask "kalamu" do
   depends_on macos: :sonoma
 
   app "Kalamu.app"
+  binary "#{appdir}/Kalamu.app/Contents/MacOS/kalamu-cli"
 
   zap trash: [
     "~/Library/Application Support/io.github.fmadore.kalamu",
