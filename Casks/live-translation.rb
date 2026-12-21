@@ -1,6 +1,6 @@
 cask "live-translation" do
-  version "2.4.0"
-  sha256 "a31d01a0d0308d70a7b3ad58eceec0e4c4a5d754ffda6d0eb6003c04b008e7d3"
+  version "2.5.0"
+  sha256 "429379dda63e867d7ba8b599c2718e48dee85a76293e132127a5444c2df9b8dd"
 
   url "https://github.com/fmadore/Live-translation/releases/download/v#{version}/Live.Translation_#{version}_aarch64.dmg"
   name "Live Translation"
