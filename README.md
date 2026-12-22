@@ -19,6 +19,20 @@ into `/Applications`. `brew upgrade --cask <name>` follows new releases;
 `brew uninstall --cask --zap <name>` removes the app and its data folder, logs and caches
 (provider keys stay in the Keychain until you remove them in the app's Settings).
 
+## Mac App Store
+
+Live Translation & Subtitles is also
+[free on the Mac App Store](https://apps.apple.com/us/app/live-translation-subtitles/id6831243754),
+the easiest option for most people, with automatic updates. The cask is for those who prefer
+Homebrew; it follows the GitHub releases, which can be ahead of the App Store version.
+Install only one of the two: both use the bundle ID `io.github.fmadore.live-translation`.
+
+To install the App Store version through `brew bundle`, add this to your Brewfile:
+
+```ruby
+mas "Live Translation & Subtitles", id: 6831243754
+```
+
 ## Updates
 
 Each app's release workflow sets its cask's `version` and `sha256` here once a release is
