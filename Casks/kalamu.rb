@@ -1,6 +1,6 @@
 cask "kalamu" do
-  version "2.1.0"
-  sha256 "741d393557c021ee801794beaafafec93e9a5cef58c65515b437a9c60e19b6dc"
+  version "2.2.0"
+  sha256 "58fc559269c2cd2c90e85e38a8dd31b379ce868e3095ff9c769b67775574d69c"
 
   url "https://github.com/fmadore/Kalamu/releases/download/v#{version}/Kalamu_#{version}_aarch64.dmg"
   name "Kalamu"
